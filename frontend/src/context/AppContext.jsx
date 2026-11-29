@@ -25,7 +25,7 @@ const INITIAL_TEST_PLAN = {
 };
 
 export function AppProvider({ children }) {
-  const [currentPage, setCurrentPage] = useState("overview");
+  const [currentPage, setCurrentPage] = useState("dashboard");
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("afterhours_theme") || "dark";

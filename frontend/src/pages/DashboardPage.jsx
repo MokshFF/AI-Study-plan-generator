@@ -10,6 +10,8 @@ import {
   Maximize2,
   Clock,
   BookOpen,
+  Sparkles,
+  ArrowRight,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { SUBJECT_COLORS } from "../utils/constants";
@@ -193,24 +195,43 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-5 pb-8">
-      {/* Compact Welcome Banner (Reference 2 inspired) */}
-      <div className="rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
-        <div>
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            {todayStr} {activePlan ? `• ${activePlan.title}` : ""}
-          </p>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">
-            {greeting}! Ready for your next study session?
-          </h2>
-        </div>
+      {/* Landing Hero Title Banner (No background images) */}
+      <div className="rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E88F5]/10 text-[#1E88F5] dark:text-[#60A5FA] text-xs font-semibold mb-3">
+              <Sparkles className="w-3.5 h-3.5" />
+              {todayStr} {activePlan ? `• ${activePlan.title}` : ""}
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+              Conquer Every Deadline with{" "}
+              <span className="text-[#1E88F5]">
+                Smart, Conflict-Free Study Plans
+              </span>
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2.5 leading-relaxed">
+              {greeting}! Turn strict exam deadlines, tough subjects, and daily
+              focus hours into a balanced, zero-overrun timetable in
+              milliseconds.
+            </p>
+          </div>
 
-        <button
-          onClick={() => setCurrentPage("create-plan")}
-          className="px-4 py-2.5 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-sm transition flex items-center justify-center gap-2 self-start sm:self-auto shrink-0 cursor-pointer shadow-xs"
-        >
-          <PlusCircle className="w-4 h-4" />
-          Generate a New Study Plan
-        </button>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              onClick={() => setCurrentPage("create-plan")}
+              className="px-5 py-3 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-sm transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+            >
+              <PlusCircle className="w-4 h-4" />
+              Generate a New Study Plan
+            </button>
+            <button
+              onClick={() => setCurrentPage("calendar")}
+              className="px-4 py-3 rounded-xl bg-slate-100 dark:bg-[#0B0D13] border border-slate-200 dark:border-slate-700 hover:border-[#1E88F5] text-slate-800 dark:text-slate-200 font-semibold text-sm transition flex items-center gap-1.5 cursor-pointer"
+            >
+              Timetable <ArrowRight className="w-4 h-4 text-[#1E88F5]" />
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Top Row: 4 Bento KPI Cards (Reference 1 inspired) */}

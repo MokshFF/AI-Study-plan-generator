@@ -2,7 +2,6 @@ import React, { useState, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
-  Home,
   LayoutDashboard,
   PlusCircle,
   Calendar,
@@ -18,7 +17,6 @@ import {
 import { useApp } from "../context/AppContext";
 
 const NAV_ITEMS = [
-  { id: "overview", label: "Overview", icon: Home },
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "create-plan", label: "Create Plan", icon: PlusCircle },
   { id: "calendar", label: "Timetable", icon: Calendar },
@@ -28,7 +26,6 @@ const NAV_ITEMS = [
 ];
 
 const PAGE_TITLES = {
-  overview: "Overview",
   dashboard: "Dashboard",
   "create-plan": "Create Study Plan",
   calendar: "Timetable",
@@ -101,7 +98,7 @@ export default function AppLayout({ children }) {
           {/* Brand */}
           <div className="h-16 px-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <button
-              onClick={() => handleNav("overview")}
+              onClick={() => handleNav("dashboard")}
               className="flex items-center gap-2.5 group cursor-pointer"
             >
               <div className="w-8 h-8 rounded-lg bg-[#1E88F5] text-white flex items-center justify-center font-bold shadow-sm shadow-[#1E88F5]/30 group-hover:scale-105 group-hover:rotate-3 transition-transform duration-200">
