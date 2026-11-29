@@ -68,5 +68,19 @@
     "total_minutes_scheduled": 2250,
     "latency_seconds": 0.01,
     "notes": "Generated instantaneously via Pure-Python Constraint Solver"
+  },
+  {
+    "run_id": 6,
+    "timestamp": "2026-11-30 03:04:45",
+    "engine": "Gemini LLM",
+    "model": "Google Gemini (gemini-3.5-flash-lite)",
+    "prompt_version": "v3-structured",
+    "dataset": "Sample Test Timetable (14 Days)",
+    "status": "PASS",
+    "errors_count": 0,
+    "warnings_count": 0,
+    "total_minutes_scheduled": 2340,
+    "latency_seconds": 6.92,
+    "notes": "Generated via Google Gemini Interactions API with structured output"
   }
 ]
