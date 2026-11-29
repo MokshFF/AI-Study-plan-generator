@@ -15,11 +15,12 @@ from google import genai
 from study_plan.prompt_template import build_prompt_v3_optimized_guardrails
 from study_plan.validator import ALLOWED_ACTIVITIES, StudyPlanInput
 
-GEMINI_MODEL = "gemini-4-hydrogen"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 GEMINI_FALLBACK_MODELS = [
-    "gemini-4-hydrogen",
-    "gemini-4-argon",
     "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
 ]
 
 STUDY_PLAN_JSON_SCHEMA = {
@@ -131,7 +132,20 @@ def generate_gemini_study_plan(plan_input: StudyPlanInput) -> tuple[str, str]:
         except Exception as exc:
             last_error = exc
             err_msg = str(exc).lower()
-            if "503" in err_msg or "unavailable" in err_msg or "overloaded" in err_msg:
+            is_retryable = any(
+                token in err_msg
+                for token in (
+                    "503",
+                    "429",
+                    "unavailable",
+                    "overloaded",
+                    "quota",
+                    "rate",
+                    "resource_exhausted",
+                    "limit",
+                )
+            )
+            if is_retryable:
                 continue
             raise
 
