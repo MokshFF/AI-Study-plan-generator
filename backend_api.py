@@ -130,10 +130,10 @@ def generate_study_plan(req: GeneratePlanRequest):
             "schedule": [],
         }
 
-    # 2. Generate Study Plan via Gemini LLM (`gemini-4-hydrogen`)
+    # 2. Generate Study Plan via Gemini LLM (with automatic 503 fallback)
     clock_start = time.perf_counter()
     try:
-        raw_resp = generate_gemini_study_plan(plan_input)
+        raw_resp, used_model = generate_gemini_study_plan(plan_input)
     except Exception as exc:
         return {
             "success": False,
@@ -150,7 +150,7 @@ def generate_study_plan(req: GeneratePlanRequest):
             },
         }
     elapsed_sec = max(0.01, time.perf_counter() - clock_start)
-    model_tag = f"Google Gemini ({GEMINI_MODEL})"
+    model_tag = f"Google Gemini ({used_model})"
 
     # 3. Verify against 9 Academic Scheduling Rules
     final_val = validate_plan_output(raw_resp, plan_input, auto_repair=False)

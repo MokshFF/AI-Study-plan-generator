@@ -16,6 +16,11 @@ from study_plan.prompt_template import build_prompt_v3_optimized_guardrails
 from study_plan.validator import ALLOWED_ACTIVITIES, StudyPlanInput
 
 GEMINI_MODEL = "gemini-4-hydrogen"
+GEMINI_FALLBACK_MODELS = [
+    "gemini-4-hydrogen",
+    "gemini-4-argon",
+    "gemini-3.5-flash-lite",
+]
 
 STUDY_PLAN_JSON_SCHEMA = {
     "type": "object",
@@ -93,8 +98,11 @@ def get_gemini_api_key() -> Optional[str]:
     return None
 
 
-def generate_gemini_study_plan(plan_input: StudyPlanInput) -> str:
-    """Calls Gemini (`gemini-4-hydrogen`) to generate a structured JSON study plan."""
+def generate_gemini_study_plan(plan_input: StudyPlanInput) -> tuple[str, str]:
+    """Calls Gemini with automatic model fallback on transient 503 demand spikes.
+
+    Returns (raw_json_text, model_used).
+    """
     api_key = get_gemini_api_key()
     if not api_key:
         raise RuntimeError(
@@ -103,19 +111,28 @@ def generate_gemini_study_plan(plan_input: StudyPlanInput) -> str:
 
     prompt = build_prompt_v3_optimized_guardrails(plan_input)
     client = genai.Client(api_key=api_key)
+    last_error: Optional[Exception] = None
 
-    interaction = client.interactions.create(
-        model=GEMINI_MODEL,
-        input=prompt,
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": STUDY_PLAN_JSON_SCHEMA,
-        },
-        store=False,
-    )
+    for model_name in GEMINI_FALLBACK_MODELS:
+        try:
+            interaction = client.interactions.create(
+                model=model_name,
+                input=prompt,
+                response_format={
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": STUDY_PLAN_JSON_SCHEMA,
+                },
+                store=False,
+            )
+            output = interaction.output_text
+            if output:
+                return output, model_name
+        except Exception as exc:
+            last_error = exc
+            err_msg = str(exc).lower()
+            if "503" in err_msg or "unavailable" in err_msg or "overloaded" in err_msg:
+                continue
+            raise
 
-    output = interaction.output_text
-    if not output:
-        raise RuntimeError("Gemini returned an empty response.")
-    return output
+    raise RuntimeError(f"All Gemini models are temporarily unavailable: {last_error}")
