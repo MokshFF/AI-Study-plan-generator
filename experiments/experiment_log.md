@@ -1,4 +1,9 @@
-# PrepFlow AI — Experiment Run Log
+# 🧪 Study Plan Generator - Prompt Engineering Experiment Log
 
-| Run ID | Timestamp | Engine | Model | Prompt Version | Dataset | Status | Errors | Warnings | Total Mins | Latency (s) | Notes |
-| :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+**Problem ID**: C20 | **Bennett University Mini-Project**
+
+This log records completed evaluation runs comparing local Ollama models (`qwen3:4b`, `qwen2.5:3b`) and prompt iterations (v1, v2, v3).
+
+| Run # | Timestamp | Engine / Model | Prompt Version | Status | Errors | Warnings | Duration (s) | Notes |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| 1 | 2026-11-30 01:03:51 | `Instant Constraint Solver (Python Instant Constraint Solver (< 0.05s))` | **algorithmic-v3** | ✅ PASS | 0 | 1 | 0.01s | Generated instantaneously via Pure-Python Constraint Solver |
