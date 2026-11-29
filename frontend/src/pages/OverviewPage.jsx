@@ -10,37 +10,29 @@ import {
   FolderKanban,
   LayoutDashboard,
   CheckCircle2,
-  FileDown,
+  BookOpen,
   Layers,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
-import overviewHeroImg from "../assets/overview-hero.jpg";
-import studyFocusImg from "../assets/study-focus.jpg";
+import overviewBgImg from "../assets/overview-bg.jpg";
+import overviewHero3D from "../assets/overview-hero.jpg";
+import studyFocus3D from "../assets/study-focus.jpg";
 
-const QUALITY_TILES = [
+const CORE_CARDS = [
   {
     icon: Zap,
-    metric: "< 0.1s",
-    label: "Solver Speed",
-    desc: "Instant deterministic timetable generation",
-  },
-  {
-    icon: ShieldCheck,
-    metric: "8-Rule",
-    label: "Zero Overruns",
-    desc: "Never schedules past exam deadlines",
+    title: "Instant Constraint Solver (< 0.1s)",
+    desc: "Deterministic Python scheduling builds conflict-free timetables in milliseconds without slow LLM waits.",
   },
   {
     icon: Target,
-    metric: "Smart",
-    label: "Priority Boost",
-    desc: "Extra focus for weak subjects",
+    title: "Adaptive Exam Priority Weighting",
+    desc: "Allocates deeper practice and revision blocks to weak subjects while keeping strong courses fresh.",
   },
   {
-    icon: FileDown,
-    metric: "CSV / PDF",
-    label: "Export Ready",
-    desc: "Download or print any schedule",
+    icon: ShieldCheck,
+    title: "8-Rule Academic Validator",
+    desc: "Guarantees zero sessions scheduled past exam deadlines, respects rest days, and caps daily overload.",
   },
 ];
 
@@ -66,171 +58,178 @@ export default function OverviewPage() {
   const { setCurrentPage, activePlan } = useApp();
 
   return (
-    <div className="space-y-5 pb-10">
-      {/* Split Bento Hero Tile */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <div className="lg:col-span-7 rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-xs flex flex-col justify-between">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E88F5]/10 text-[#1E88F5] dark:text-[#60A5FA] text-xs font-semibold mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
-              AFTERHOURS • Precision Academic Study Architect
-            </div>
+    <div className="space-y-6 pb-10">
+      {/* Centered Hero Banner with Study Workspace Background */}
+      <div className="relative rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        {/* Background Study Image */}
+        <img
+          src={overviewBgImg}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        {/* Clean Theme Overlay for crisp readability */}
+        <div className="absolute inset-0 bg-white/85 dark:bg-[#0D1018]/88 backdrop-blur-[2px]" />
 
-            <h1 className="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
-              Turn Exam Chaos into{" "}
-              <span className="text-[#1E88F5]">Precision Mastery.</span>
-            </h1>
+        <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-16 text-center max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E88F5]/12 border border-[#1E88F5]/20 text-[#1E88F5] dark:text-[#60A5FA] text-xs font-semibold mb-5">
+            <Sparkles className="w-3.5 h-3.5" />
+            Next-Gen Academic Scheduling • Constraint-Verified Engine
+          </div>
 
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-4 leading-relaxed max-w-xl">
-              An intelligent, constraint-verified study planner built for serious
-              students. Input your subjects, exam deadlines, and daily focus
-              hours—AFTERHOURS architects a conflict-free roadmap in
-              milliseconds.
-            </p>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            Conquer Every Deadline with
+            <span className="block mt-1 bg-gradient-to-r from-[#1E88F5] to-[#0EA5E9] bg-clip-text text-transparent">
+              Intelligent, Conflict-Free Study Roadmaps
+            </span>
+          </h1>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => setCurrentPage("create-plan")}
-                className="px-5 py-3 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-sm transition flex items-center gap-2 shadow-xs cursor-pointer"
-              >
-                Generate a New Study Plan
-                <ArrowRight className="w-4 h-4" />
-              </button>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-5 leading-relaxed max-w-2xl mx-auto">
+            Transform strict examination deadlines, difficult syllabi, and
+            limited daily hours into a mathematically feasible, zero-overrun
+            timetable powered by our instant Python constraint solver.
+          </p>
 
-              <button
-                onClick={() => setCurrentPage("dashboard")}
-                className="px-5 py-3 rounded-xl bg-slate-100 dark:bg-[#0B0D13] border border-slate-200 dark:border-slate-700 hover:border-[#1E88F5] text-slate-800 dark:text-slate-200 font-semibold text-sm transition flex items-center gap-2 cursor-pointer"
-              >
-                <LayoutDashboard className="w-4 h-4 text-[#1E88F5]" />
-                Open Dashboard
-              </button>
-            </div>
+          {/* Centered Action Buttons Row */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button
+              onClick={() => setCurrentPage("create-plan")}
+              className="px-5 py-3 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-sm transition flex items-center gap-2 shadow-sm cursor-pointer"
+            >
+              Generate a New Study Plan
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <button
+              onClick={() => setCurrentPage("dashboard")}
+              className="px-4 py-3 rounded-xl bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 hover:border-[#1E88F5] text-slate-800 dark:text-slate-100 font-semibold text-sm transition flex items-center gap-2 shadow-xs cursor-pointer"
+            >
+              <LayoutDashboard className="w-4 h-4 text-[#1E88F5]" />
+              Open Dashboard
+            </button>
+
+            <button
+              onClick={() => setCurrentPage("calendar")}
+              className="px-4 py-3 rounded-xl bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 hover:border-[#1E88F5] text-slate-800 dark:text-slate-100 font-semibold text-sm transition flex items-center gap-2 shadow-xs cursor-pointer"
+            >
+              <Calendar className="w-4 h-4 text-[#1E88F5]" />
+              Explore Timetable
+            </button>
+
+            <button
+              onClick={() => setCurrentPage("about")}
+              className="px-4 py-3 rounded-xl bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 hover:border-[#1E88F5] text-slate-800 dark:text-slate-100 font-semibold text-sm transition flex items-center gap-2 shadow-xs cursor-pointer"
+            >
+              <BookOpen className="w-4 h-4 text-[#1E88F5]" />
+              Read Architecture
+            </button>
           </div>
 
           {activePlan && (
-            <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 min-w-0">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                <span className="text-slate-500 dark:text-slate-400">Active:</span>
-                <span className="font-semibold text-slate-900 dark:text-white truncate">
-                  {activePlan.title}
-                </span>
-              </div>
-              <button
-                onClick={() => setCurrentPage("calendar")}
-                className="text-[#1E88F5] hover:underline font-semibold shrink-0 cursor-pointer"
-              >
-                Open Timetable →
-              </button>
+            <div className="mt-7 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 dark:bg-[#131620]/90 border border-slate-200 dark:border-slate-700 text-xs shadow-xs">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+              <span className="text-slate-500 dark:text-slate-400">Active Plan:</span>
+              <span className="font-semibold text-slate-900 dark:text-white">
+                {activePlan.title}
+              </span>
             </div>
           )}
         </div>
-
-        {/* Hero Visual Tile */}
-        <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-3 shadow-xs flex flex-col">
-          <div className="relative flex-1 min-h-[240px] rounded-xl overflow-hidden bg-slate-900">
-            <img
-              src={overviewHeroImg}
-              alt="AFTERHOURS organized study workspace illustration"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
-            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-slate-950/75 backdrop-blur-md border border-white/15 text-white">
-                <div className="text-[10px] uppercase tracking-wider text-blue-300 font-semibold">
-                  Constraint Engine
-                </div>
-                <div className="text-xs font-bold">Zero-Overrun Exam Schedules</div>
-              </div>
-              <span className="px-2.5 py-1 rounded-lg bg-[#1E88F5] text-white text-xs font-bold shadow-sm">
-                &lt; 0.1s
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
 
-      {/* Middle Bento Row: Study Focus Photo Tile + 4 Quality Mini-Tiles */}
+      {/* 3 Core Value Cards (Reference Layout) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {CORE_CARDS.map((card) => {
+          const Icon = card.icon;
+          return (
+            <div
+              key={card.title}
+              className="rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs"
+            >
+              <div className="w-10 h-10 rounded-xl bg-[#1E88F5]/12 text-[#1E88F5] dark:text-[#60A5FA] flex items-center justify-center mb-4">
+                <Icon className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                {card.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                {card.desc}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* 3D Visual Showcase Bento Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Study Focus Visual Feature Tile */}
         <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs flex flex-col sm:flex-row gap-5 items-center">
-          <div className="w-full sm:w-48 h-44 sm:h-full rounded-xl overflow-hidden shrink-0 bg-slate-100 dark:bg-[#0B0D13]">
+          <div className="w-full sm:w-44 h-44 rounded-xl overflow-hidden shrink-0 bg-slate-100 dark:bg-[#0B0D13]">
             <img
-              src={studyFocusImg}
-              alt="Focused student study setup with progress analytics"
+              src={overviewHero3D}
+              alt="3D study planner calendar and textbooks"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="flex-1 min-w-0">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#1E88F5]/10 text-[#1E88F5] dark:text-[#60A5FA] text-[11px] font-bold mb-2">
               <Layers className="w-3 h-3" />
-              Engineered for Deep Work
+              Structured Exam Prep
             </div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-              Balanced Sessions, Every Single Day
+              Every Subject Scheduled Before Exam Day
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
-              Instead of cramming one subject endlessly, AFTERHOURS rotates
-              Theory, Practice, Revision, and Mock Tests across your available
-              hours—automatically respecting rest days and exam proximity.
+              Automatically rotates Theory, Practice, Revision, and Mock Tests
+              across your calendar while respecting rest days and daily limits.
+            </p>
+            <button
+              onClick={() => setCurrentPage("plans")}
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#1E88F5] hover:underline cursor-pointer"
+            >
+              Manage My Study Plans <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs flex flex-col sm:flex-row gap-5 items-center">
+          <div className="w-full sm:w-44 h-44 rounded-xl overflow-hidden shrink-0 bg-slate-100 dark:bg-[#0B0D13]">
+            <img
+              src={studyFocus3D}
+              alt="3D study focus laptop and headphones"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#1E88F5]/10 text-[#1E88F5] dark:text-[#60A5FA] text-[11px] font-bold mb-2">
+              <TrendingUp className="w-3 h-3" />
+              Real-Time Analytics & Focus
+            </div>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              Track Completion & Stay in Focus Mode
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+              Monitor subject-wise study hours, daily consistency bars, and
+              launch built-in countdown focus timers directly from your schedule.
             </p>
             <button
               onClick={() => setCurrentPage("progress")}
               className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#1E88F5] hover:underline cursor-pointer"
             >
-              Explore Progress Tracker <ArrowRight className="w-3.5 h-3.5" />
+              Open Progress Tracker <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
-        </div>
-
-        {/* 4 Quality Bento Tiles */}
-        <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-          {QUALITY_TILES.map((tile) => {
-            const Icon = tile.icon;
-            return (
-              <div
-                key={tile.label}
-                className="rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-col justify-between"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#1E88F5]/10 text-[#1E88F5] dark:text-[#60A5FA] flex items-center justify-center">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <span className="text-sm font-extrabold text-[#1E88F5] dark:text-[#60A5FA]">
-                    {tile.metric}
-                  </span>
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-slate-900 dark:text-white">
-                    {tile.label}
-                  </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    {tile.desc}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
         </div>
       </div>
 
       {/* How It Works Tile Strip */}
       <div className="rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
-              How It Works
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              From syllabus input to daily execution in three steps
-            </p>
-          </div>
-          <button
-            onClick={() => setCurrentPage("about")}
-            className="text-xs font-semibold text-[#1E88F5] hover:underline cursor-pointer"
-          >
-            Architecture Details →
-          </button>
+        <div className="mb-4">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            How It Works
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            From syllabus input to daily execution in three steps
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -251,58 +250,6 @@ export default function OverviewPage() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* Quick Explore Workspace Tiles */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {[
-          {
-            id: "dashboard",
-            icon: LayoutDashboard,
-            title: "Dashboard",
-            desc: "Bento KPIs, Priority Tasks, Calendar & Focus Timer",
-          },
-          {
-            id: "calendar",
-            icon: Calendar,
-            title: "Timetable",
-            desc: "Day-by-day schedule with filters & CSV/PDF export",
-          },
-          {
-            id: "plans",
-            icon: FolderKanban,
-            title: "My Study Plans",
-            desc: "Manage and switch between saved exam plans",
-          },
-          {
-            id: "progress",
-            icon: TrendingUp,
-            title: "Progress Tracker",
-            desc: "Subject completion bars & daily consistency chart",
-          },
-        ].map((card) => {
-          const Icon = card.icon;
-          return (
-            <button
-              key={card.id}
-              onClick={() => setCurrentPage(card.id)}
-              className="text-left p-4 rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 hover:border-[#1E88F5] transition shadow-xs group cursor-pointer"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <div className="w-8 h-8 rounded-lg bg-[#1E88F5]/10 text-[#1E88F5] flex items-center justify-center">
-                  <Icon className="w-4 h-4" />
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1E88F5] transition" />
-              </div>
-              <div className="text-sm font-bold text-slate-900 dark:text-white">
-                {card.title}
-              </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                {card.desc}
-              </div>
-            </button>
-          );
-        })}
       </div>
     </div>
   );
