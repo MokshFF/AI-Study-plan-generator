@@ -33,13 +33,13 @@ export default function AboutPage() {
       <div className="rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E88F5]/10 text-[#1E88F5] dark:text-[#60A5FA] text-xs font-semibold mb-3">
           <Cpu className="w-3.5 h-3.5" />
-          AFTERHOURS — AI Study Plan Generator
+          PrepFlow — AI Study Plan Generator
         </div>
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
           Constraint-Verified Exam Scheduling
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-          AFTERHOURS converts your subjects, exam dates, daily study capacity, and weak areas
+          PrepFlow converts your subjects, exam dates, daily study capacity, and weak areas
           into a structured, realistic timetable. Every generated schedule is validated against
           hard academic constraints so you never miss a deadline or overload a day.
         </p>

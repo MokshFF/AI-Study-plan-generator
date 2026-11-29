@@ -37,6 +37,8 @@ st.markdown(
             min-height: 100dvh !important;
             border: none !important;
             display: block !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch !important;
         }
     </style>
     """,
@@ -98,4 +100,4 @@ def load_inlined_frontend_html() -> str:
 
 
 app_html = load_inlined_frontend_html()
-components.html(app_html, height=900, scrolling=False)
+components.html(app_html, height=900, scrolling=True)

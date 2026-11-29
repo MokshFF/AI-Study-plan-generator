@@ -1,5 +1,5 @@
 /**
- * Centralized API Service Layer for AFTERHOURS Study Planner.
+ * Centralized API Service Layer for PrepFlow Study Planner.
  * Strictly maps to backend_api.py endpoints:
  * - GET  /api/health
  * - GET  /api/status

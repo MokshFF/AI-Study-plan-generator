@@ -105,7 +105,7 @@ export default function AppLayout({ children }) {
                 <Sparkles className="w-4 h-4" />
               </div>
               <span className="font-bold tracking-tight text-base text-slate-900 dark:text-white group-hover:text-[#1E88F5] transition-colors">
-                AFTERHOURS
+                PrepFlow
               </span>
             </button>
             <button
@@ -210,7 +210,7 @@ export default function AppLayout({ children }) {
             </button>
             <div className="flex items-center gap-2.5">
               <h1 className="text-lg font-bold text-slate-900 dark:text-white">
-                {PAGE_TITLES[currentPage] || "AFTERHOURS"}
+                {PAGE_TITLES[currentPage] || "PrepFlow"}
               </h1>
               <span className="hidden sm:inline-block text-slate-300 dark:text-slate-700">|</span>
               <span className="hidden sm:inline-block text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -248,7 +248,7 @@ export default function AppLayout({ children }) {
           </div>
         </header>
 
-        <main ref={mainRef} className="flex-1 w-full p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+        <main ref={mainRef} className="flex-1 w-full min-w-0 p-3.5 sm:p-6 lg:p-8 max-w-7xl mx-auto">
           <div key={currentPage} className="page-enter w-full">
             {children}
           </div>

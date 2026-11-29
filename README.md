@@ -1,4 +1,4 @@
-# AFTERHOURS — AI Study Plan Generator
+# PrepFlow — AI Study Plan Generator
 
 **Problem ID**: C20 — AI-Powered Personalized Study Plan Generator Using Prompt Engineering  
 **Academic Context**: Bennett University — Prompt Engineering Mini-Project  
@@ -11,7 +11,7 @@
 
 ## 1. Project Overview
 
-**AFTERHOURS** converts strict examination deadlines, difficult syllabi, rest days, and daily study budgets into a conflict-free, constraint-verified study timetable.
+**PrepFlow** converts strict examination deadlines, difficult syllabi, rest days, and daily study budgets into a conflict-free, constraint-verified study timetable.
 
 Key capabilities:
 1. **Google Gemini LLM Generation (`study_plan/gemini_planner.py`)**: Uses the `google-genai` Interactions API with strict `response_format` JSON schema enforcement and automatic model fallback on transient `503` demand spikes.
