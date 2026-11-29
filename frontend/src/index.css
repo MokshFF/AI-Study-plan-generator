@@ -1,87 +1,17 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --ah-bg: #090A0F;
-    --ah-surface: #11131B;
-    --ah-surface-elevated: #161924;
-    --ah-border: #252834;
-    --ah-amber: #F5B544;
-    --ah-violet: #8B7CFF;
-    --ah-text: #F2F0EA;
-    --ah-muted: #9295A3;
-  }
+@custom-variant dark (&:where(.dark, .dark *));
 
+@layer base {
   * {
     box-sizing: border-box;
   }
-
   body {
     margin: 0;
-    background-color: #090A0F;
-    color: #F2F0EA;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     min-height: 100dvh;
     overflow-x: hidden;
   }
-
-  h1, h2, h3, .font-display {
-    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
-    letter-spacing: -0.025em;
-  }
-
-  code, pre, .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-}
-
-/* Fine Observatory Grid & Subtle Radial Glow */
-.observatory-grid {
-  background-color: #090A0F;
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(245, 181, 68, 0.055) 0%, transparent 42%),
-    radial-gradient(circle at 82% 85%, rgba(139, 124, 255, 0.055) 0%, transparent 42%),
-    linear-gradient(to right, rgba(37, 40, 52, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 40, 52, 0.28) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-}
-
-/* Editorial Micro Label */
-.editorial-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #9295A3;
-}
-
-/* Architectural Surface */
-.ah-panel {
-  background-color: #11131B;
-  border: 1px solid #252834;
-  border-radius: 10px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.ah-panel-interactive:hover {
-  border-color: rgba(245, 181, 68, 0.45);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #090A0F;
-}
-::-webkit-scrollbar-thumb {
-  background: #252834;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3A3F52;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -93,7 +23,7 @@
 }
 
 @media print {
-  aside, header, footer, .no-print {
+  aside, header, .no-print {
     display: none !important;
   }
   body {

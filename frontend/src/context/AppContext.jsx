@@ -22,18 +22,18 @@ const INITIAL_TEST_PLAN = {
     unused_capacity_mins: 1320,
     total_sessions: 26,
   },
-  execution_time_sec: 0.01,
-  model_used: "Python Instant Constraint Solver (< 0.05s)",
-  warnings: ["Single pre-generated test timetable (100% 9-rule compliant)."],
 };
 
 export function AppProvider({ children }) {
-  const [currentPage, setCurrentPage] = useState("landing");
-  const [engineStatus, setEngineStatus] = useState({
-    online: true,
-    mode: "checking",
-    engine_name: "Connecting...",
+  const [currentPage, setCurrentPage] = useState("dashboard");
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("afterhours_theme") || "dark";
+    } catch {
+      return "dark";
+    }
   });
+  const [engineStatus, setEngineStatus] = useState({ online: true, mode: "checking" });
   const [focusSession, setFocusSession] = useState(null);
 
   const [plans, setPlans] = useState(() => {
@@ -45,10 +45,7 @@ export function AppProvider({ children }) {
     }
   });
 
-  const [activePlanId, setActivePlanId] = useState(() => {
-    return plans[0]?.id || INITIAL_TEST_PLAN.id;
-  });
-
+  const [activePlanId, setActivePlanId] = useState(() => plans[0]?.id || INITIAL_TEST_PLAN.id);
   const activePlan = plans.find((p) => p.id === activePlanId) || plans[0] || null;
 
   const [completedIds, setCompletedIds] = useState(() => {
@@ -61,23 +58,32 @@ export function AppProvider({ children }) {
   });
 
   useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "dark") root.classList.add("dark");
+    else root.classList.remove("dark");
+    try {
+      localStorage.setItem("afterhours_theme", theme);
+    } catch {}
+  }, [theme]);
+
+  useEffect(() => {
     try {
       localStorage.setItem("afterhours_plans_v1", JSON.stringify(plans));
-    } catch (e) {
-      console.error(e);
-    }
+    } catch {}
   }, [plans]);
 
   useEffect(() => {
     try {
       localStorage.setItem("afterhours_completed_v1", JSON.stringify(Array.from(completedIds)));
-    } catch (e) {
-      console.error(e);
-    }
+    } catch {}
   }, [completedIds]);
 
   useEffect(() => {
     fetchEngineStatus().then(setEngineStatus);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   }, []);
 
   const addPlan = useCallback((planData) => {
@@ -87,21 +93,16 @@ export function AppProvider({ children }) {
     return newPlan;
   }, []);
 
-  const deletePlan = useCallback((id) => {
-    setPlans((prev) => {
-      const next = prev.filter((p) => p.id !== id);
-      if (activePlanId === id) {
-        setActivePlanId(next[0]?.id || null);
-      }
-      return next;
-    });
-  }, [activePlanId]);
-
-  const resetToSingleTestPlan = useCallback(() => {
-    setPlans([INITIAL_TEST_PLAN]);
-    setActivePlanId(INITIAL_TEST_PLAN.id);
-    setCompletedIds(new Set());
-  }, []);
+  const deletePlan = useCallback(
+    (id) => {
+      setPlans((prev) => {
+        const next = prev.filter((p) => p.id !== id);
+        if (activePlanId === id) setActivePlanId(next[0]?.id || null);
+        return next;
+      });
+    },
+    [activePlanId]
+  );
 
   const toggleSessionComplete = useCallback((sessionId) => {
     setCompletedIds((prev) => {
@@ -122,6 +123,8 @@ export function AppProvider({ children }) {
       value={{
         currentPage,
         setCurrentPage,
+        theme,
+        toggleTheme,
         engineStatus,
         plans,
         activePlan,
@@ -129,7 +132,6 @@ export function AppProvider({ children }) {
         setActivePlanId,
         addPlan,
         deletePlan,
-        resetToSingleTestPlan,
         completedIds,
         toggleSessionComplete,
         focusSession,
