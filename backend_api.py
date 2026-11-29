@@ -19,7 +19,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from study_plan.experiment_logger import log_completed_run
-from study_plan.fast_planner import generate_fast_study_plan
+from study_plan.gemini_planner import (
+    GEMINI_MODEL,
+    generate_gemini_study_plan,
+    get_gemini_api_key,
+)
 from study_plan.fixtures import (
     FIXTURE_VALID_RESPONSE_JSON,
     get_sample_input,
@@ -66,15 +70,21 @@ class GeneratePlanRequest(BaseModel):
 
 @app.get("/api/health")
 def health_check():
-    return {"status": "online", "engine": "Instant Constraint Solver", "timestamp": datetime.now().isoformat()}
+    return {
+        "status": "online",
+        "engine": f"Gemini LLM ({GEMINI_MODEL})",
+        "gemini_configured": bool(get_gemini_api_key()),
+        "timestamp": datetime.now().isoformat(),
+    }
 
 
 @app.get("/api/status")
 def get_engine_status():
+    configured = bool(get_gemini_api_key())
     return {
-        "engine_online": True,
-        "engine_name": "Python Instant Constraint Solver v3.0",
-        "latency_ms": "< 20ms",
+        "engine_online": configured,
+        "engine_name": f"Google Gemini ({GEMINI_MODEL})",
+        "latency_ms": "1-3s",
     }
 
 
@@ -120,11 +130,27 @@ def generate_study_plan(req: GeneratePlanRequest):
             "schedule": [],
         }
 
-    # 2. Run Pure-Python Instant Constraint Solver (< 0.05s)
+    # 2. Generate Study Plan via Gemini LLM (`gemini-4-hydrogen`)
     clock_start = time.perf_counter()
-    raw_resp = generate_fast_study_plan(plan_input)
+    try:
+        raw_resp = generate_gemini_study_plan(plan_input)
+    except Exception as exc:
+        return {
+            "success": False,
+            "is_valid": False,
+            "errors": [f"Gemini API error: {exc}"],
+            "warnings": [],
+            "schedule": [],
+            "summary": {
+                "total_hours": 0,
+                "total_minutes": 0,
+                "active_days": 0,
+                "unused_capacity_mins": 0,
+                "total_sessions": 0,
+            },
+        }
     elapsed_sec = max(0.01, time.perf_counter() - clock_start)
-    model_tag = "Python Instant Constraint Solver (< 0.05s)"
+    model_tag = f"Google Gemini ({GEMINI_MODEL})"
 
     # 3. Verify against 9 Academic Scheduling Rules
     final_val = validate_plan_output(raw_resp, plan_input, auto_repair=False)
@@ -137,16 +163,16 @@ def generate_study_plan(req: GeneratePlanRequest):
 
     total_mins = sum(d.used_minutes for d in final_val.schedule)
     log_completed_run(
-        engine="Instant Constraint Solver",
+        engine="Gemini LLM",
         model=model_tag,
-        prompt_version="algorithmic-v3",
+        prompt_version="v3-structured",
         dataset_name=req.title,
         is_valid=final_val.is_valid,
         errors_count=len(final_val.errors),
         warnings_count=len(final_val.warnings),
         total_minutes=total_mins,
         execution_time_sec=round(elapsed_sec, 3),
-        notes="Generated instantaneously via Pure-Python Constraint Solver",
+        notes="Generated via Google Gemini Interactions API with structured output",
     )
 
     schedule_out = [

@@ -222,7 +222,7 @@ export default function AppLayout({ children }) {
           <div className="flex items-center gap-2.5">
             <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Instant Solver (&lt; 0.1s)
+              Gemini AI Engine
             </div>
             <button
               onClick={toggleTheme}
