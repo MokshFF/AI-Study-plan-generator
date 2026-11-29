@@ -62,14 +62,14 @@ export default function CalendarPage() {
   if (!activePlan || schedule.length === 0) {
     return (
       <div className="p-10 rounded-xl bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-800 text-center space-y-3">
-        <CalendarIcon className="w-8 h-8 text-amber-500 mx-auto" />
+        <CalendarIcon className="w-8 h-8 text-[#1E88F5] mx-auto" />
         <h3 className="text-lg font-bold text-slate-900 dark:text-white">No Timetable Yet</h3>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Create a study plan to view your daily schedule.
         </p>
         <button
           onClick={() => setCurrentPage("create-plan")}
-          className="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-semibold text-sm"
+          className="px-4 py-2 rounded-lg bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-sm"
         >
           Create Plan
         </button>
@@ -106,15 +106,15 @@ export default function CalendarPage() {
 
           <button
             onClick={handleExportCSV}
-            className="px-3 py-2 rounded-lg bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5"
+            className="px-3 py-2 rounded-lg bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 hover:border-[#1E88F5] text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5"
           >
-            <Download className="w-3.5 h-3.5 text-amber-500" />
+            <Download className="w-3.5 h-3.5 text-[#1E88F5]" />
             Export CSV
           </button>
 
           <button
             onClick={() => window.print()}
-            className="px-3 py-2 rounded-lg bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5"
+            className="px-3 py-2 rounded-lg bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 hover:border-[#1E88F5] text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5"
           >
             <Printer className="w-3.5 h-3.5" />
             Print / PDF
@@ -141,7 +141,7 @@ export default function CalendarPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search tasks..."
-            className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0B0D13] border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+            className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0B0D13] border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#1E88F5]"
           />
         </div>
 
@@ -187,14 +187,14 @@ export default function CalendarPage() {
                 <span className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
                   {heading}
                 </span>
-                <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">
+                <span className="text-xs font-semibold text-[#1E88F5] dark:text-[#60A5FA]">
                   {day.used_minutes} / {day.available_minutes} min
                 </span>
               </div>
 
               {day.sessions.length === 0 ? (
                 <div className="p-3 rounded-lg bg-slate-50 dark:bg-[#0B0D13] text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                  <Moon className="w-4 h-4 text-amber-500" />
+                  <Moon className="w-4 h-4 text-[#1E88F5]" />
                   Scheduled Rest Day (0 min)
                 </div>
               ) : filtered.length === 0 ? (
@@ -216,8 +216,8 @@ export default function CalendarPage() {
                             onClick={() => toggleSessionComplete(sId)}
                             className={`mt-0.5 w-5 h-5 rounded border flex items-center justify-center flex-shrink-0 transition ${
                               isDone
-                                ? "bg-amber-500 border-amber-500 text-slate-950"
-                                : "border-slate-300 dark:border-slate-600 hover:border-amber-500 text-transparent"
+                                ? "bg-[#1E88F5] border-[#1E88F5] text-white"
+                                : "border-slate-300 dark:border-slate-600 hover:border-[#1E88F5] text-transparent"
                             }`}
                             aria-label="Toggle completed"
                           >
@@ -245,12 +245,12 @@ export default function CalendarPage() {
 
                         <div className="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
                           <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5 text-amber-500" />
+                            <Clock className="w-3.5 h-3.5 text-[#1E88F5]" />
                             {s.duration_minutes}m
                           </span>
                           <button
                             onClick={() => launchFocusMode({ ...s, date: day.date, id: sId })}
-                            className="p-1.5 rounded-lg bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-amber-500 no-print"
+                            className="p-1.5 rounded-lg bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-[#1E88F5] no-print"
                             title="Start Focus Timer"
                           >
                             <Play className="w-3.5 h-3.5" />

@@ -206,7 +206,7 @@ export default function DashboardPage() {
 
         <button
           onClick={() => setCurrentPage("create-plan")}
-          className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition flex items-center justify-center gap-2 self-start sm:self-auto shrink-0 cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-sm transition flex items-center justify-center gap-2 self-start sm:self-auto shrink-0 cursor-pointer shadow-xs"
         >
           <PlusCircle className="w-4 h-4" />
           Generate a New Study Plan
@@ -511,7 +511,7 @@ export default function DashboardPage() {
               <p className="text-sm text-slate-400 mb-3">No schedule generated yet.</p>
               <button
                 onClick={() => setCurrentPage("create-plan")}
-                className="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 font-semibold text-xs"
+                className="px-4 py-2 rounded-lg bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-xs cursor-pointer"
               >
                 Create Plan
               </button>
@@ -581,7 +581,7 @@ export default function DashboardPage() {
                         <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             onClick={() => launchFocusMode({ ...s, date: selectedDayObj.date })}
-                            className="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 hover:bg-[#1E88F5] hover:text-white text-xs font-semibold text-slate-700 dark:text-slate-200 transition cursor-pointer"
                           >
                             Focus
                           </button>

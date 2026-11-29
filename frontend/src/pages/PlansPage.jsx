@@ -35,7 +35,7 @@ export default function PlansPage() {
 
         <button
           onClick={() => setCurrentPage("create-plan")}
-          className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition flex items-center gap-2 self-start sm:self-auto cursor-pointer"
+          className="px-4 py-2.5 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-sm transition flex items-center gap-2 self-start sm:self-auto cursor-pointer"
         >
           <PlusCircle className="w-4 h-4" />
           New Study Plan
@@ -53,7 +53,7 @@ export default function PlansPage() {
           </p>
           <button
             onClick={() => setCurrentPage("create-plan")}
-            className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-semibold text-xs cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-xs cursor-pointer"
           >
             Create Study Plan
           </button>
@@ -85,7 +85,7 @@ export default function PlansPage() {
                 key={plan.id}
                 className={`rounded-2xl bg-white dark:bg-[#131620] border p-5 shadow-xs flex flex-col justify-between transition ${
                   isActive
-                    ? "border-amber-500 ring-1 ring-amber-500/30"
+                    ? "border-[#1E88F5] ring-1 ring-[#1E88F5]/30"
                     : "border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
                 }`}
               >
@@ -94,7 +94,7 @@ export default function PlansPage() {
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                         isActive
-                          ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
+                          ? "bg-[#1E88F5]/12 text-[#1E88F5] dark:text-[#60A5FA]"
                           : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                       }`}
                     >
@@ -159,14 +159,14 @@ export default function PlansPage() {
                         setActivePlanId(plan.id);
                         setCurrentPage("dashboard");
                       }}
-                      className="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-semibold text-xs transition cursor-pointer"
+                      className="flex-1 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-[#1E88F5] dark:hover:bg-[#1574D6] text-white font-semibold text-xs transition cursor-pointer"
                     >
                       Set Active
                     </button>
                   ) : (
                     <button
                       onClick={() => setCurrentPage("calendar")}
-                      className="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 py-2 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       Open Timetable

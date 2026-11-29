@@ -31,7 +31,7 @@ export default function AboutPage() {
   return (
     <div className="space-y-6 pb-8 max-w-4xl">
       <div className="rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 text-xs font-semibold mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E88F5]/10 text-[#1E88F5] dark:text-[#60A5FA] text-xs font-semibold mb-3">
           <Cpu className="w-3.5 h-3.5" />
           AFTERHOURS — AI Study Plan Generator
         </div>
@@ -47,7 +47,7 @@ export default function AboutPage() {
         <div className="mt-5 flex flex-wrap gap-3">
           <button
             onClick={() => setCurrentPage("create-plan")}
-            className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-sm transition flex items-center gap-2 cursor-pointer"
           >
             Create Study Plan <ArrowRight className="w-4 h-4" />
           </button>
@@ -68,7 +68,7 @@ export default function AboutPage() {
               key={item.title}
               className="rounded-2xl bg-white dark:bg-[#131620] border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs"
             >
-              <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+              <div className="w-9 h-9 rounded-xl bg-[#1E88F5]/10 text-[#1E88F5] dark:text-[#60A5FA] flex items-center justify-center mb-3">
                 <Icon className="w-4 h-4" />
               </div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">

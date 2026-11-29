@@ -107,7 +107,7 @@ export default function ProgressPage() {
         </h3>
         <button
           onClick={() => setCurrentPage("create-plan")}
-          className="mt-4 px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5"
+          className="mt-4 px-4 py-2 rounded-xl bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-xs cursor-pointer inline-flex items-center gap-1.5"
         >
           <PlusCircle className="w-4 h-4" /> Create Study Plan
         </button>
@@ -163,7 +163,7 @@ export default function ProgressPage() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               Subjects Covered
             </span>
-            <BookOpen className="w-4 h-4 text-amber-500" />
+            <BookOpen className="w-4 h-4 text-[#1E88F5]" />
           </div>
           <div className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
             {stats.subjectList.length}

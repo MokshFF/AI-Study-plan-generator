@@ -66,7 +66,7 @@ export default function FocusModePage() {
     <div className="max-w-xl mx-auto py-8">
       <div className="p-8 rounded-2xl bg-white dark:bg-[#131620] border border-slate-200 dark:border-slate-800 text-center space-y-6">
         <div className="space-y-1">
-          <span className="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#1E88F5] dark:text-[#60A5FA]">
             {currentSession ? `${currentSession.subject} · ${currentSession.activity}` : "Focus Session"}
           </span>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -86,7 +86,7 @@ export default function FocusModePage() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={() => setIsRunning(!isRunning)}
-            className="px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition flex items-center gap-2"
+            className="px-6 py-3 rounded-lg bg-[#1E88F5] hover:bg-[#1574D6] text-white font-bold text-sm transition flex items-center gap-2"
           >
             {isRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             {isRunning ? "Pause" : "Start"}
@@ -106,7 +106,7 @@ export default function FocusModePage() {
           {currentSession && (
             <button
               onClick={handleComplete}
-              className="px-5 py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-sm font-semibold text-slate-700 dark:text-slate-200 transition flex items-center gap-2"
+              className="px-5 py-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-[#1E88F5] text-sm font-semibold text-slate-700 dark:text-slate-200 transition flex items-center gap-2"
             >
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               Mark Done

@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
+  Home,
   LayoutDashboard,
   PlusCircle,
   Calendar,
@@ -17,6 +18,7 @@ import {
 import { useApp } from "../context/AppContext";
 
 const NAV_ITEMS = [
+  { id: "overview", label: "Overview", icon: Home },
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "create-plan", label: "Create Plan", icon: PlusCircle },
   { id: "calendar", label: "Timetable", icon: Calendar },
@@ -26,6 +28,7 @@ const NAV_ITEMS = [
 ];
 
 const PAGE_TITLES = {
+  overview: "Overview",
   dashboard: "Dashboard",
   "create-plan": "Create Study Plan",
   calendar: "Timetable",
@@ -45,8 +48,8 @@ export default function AppLayout({ children }) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.fromTo(
         ".page-enter",
-        { opacity: 0.3, y: 8 },
-        { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", clearProps: "all" }
+        { y: 6 },
+        { y: 0, duration: 0.2, ease: "power2.out", clearProps: "all" }
       );
     },
     { scope: mainRef, dependencies: [currentPage] }
@@ -58,7 +61,7 @@ export default function AppLayout({ children }) {
   };
 
   return (
-    <div className="min-h-[100dvh] flex bg-[#F3F4F6] dark:bg-[#0B0D13] text-slate-900 dark:text-slate-100 transition-colors overflow-x-clip">
+    <div className="min-h-[100dvh] flex bg-[#F3F4F6] dark:bg-[#0B0D13] text-slate-900 dark:text-slate-100 overflow-x-clip">
       {/* Mobile Drawer Backdrop */}
       {mobileOpen && (
         <div
@@ -77,7 +80,7 @@ export default function AppLayout({ children }) {
           {/* Brand */}
           <div className="h-16 px-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-[#1E88F5] text-white flex items-center justify-center font-bold">
                 <Sparkles className="w-4 h-4" />
               </div>
               <span className="font-bold tracking-tight text-base text-slate-900 dark:text-white">
@@ -104,7 +107,7 @@ export default function AppLayout({ children }) {
                   onClick={() => handleNav(item.id)}
                   className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition ${
                     active
-                      ? "bg-amber-500/15 text-amber-700 dark:text-amber-400 font-semibold"
+                      ? "bg-[#1E88F5]/12 text-[#1E88F5] dark:text-[#60A5FA] font-semibold"
                       : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white"
                   }`}
                 >
@@ -177,7 +180,7 @@ export default function AppLayout({ children }) {
             {currentPage !== "create-plan" && (
               <button
                 onClick={() => setCurrentPage("create-plan")}
-                className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition flex items-center gap-1.5"
+                className="px-3.5 py-2 rounded-lg bg-[#1E88F5] hover:bg-[#1574D6] text-white font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>Create Plan</span>

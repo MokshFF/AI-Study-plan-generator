@@ -1,6 +1,7 @@
 import React from "react";
 import { AppProvider, useApp } from "./context/AppContext";
 import AppLayout from "./layouts/AppLayout";
+import OverviewPage from "./pages/OverviewPage";
 import DashboardPage from "./pages/DashboardPage";
 import CreatePlanPage from "./pages/CreatePlanPage";
 import CalendarPage from "./pages/CalendarPage";
@@ -13,6 +14,8 @@ function PageRouter() {
   const { currentPage } = useApp();
 
   switch (currentPage) {
+    case "overview":
+      return <OverviewPage />;
     case "dashboard":
       return <DashboardPage />;
     case "create-plan":
