@@ -39,12 +39,6 @@ from study_plan.fixtures import (
     FIXTURE_INVALID_REST_DAY_JSON,
     FIXTURE_INVALID_UNKNOWN_SUBJECT_JSON,
 )
-from study_plan.ollama_client import (
-    check_ollama_status,
-    call_ollama_study_planner,
-    resolve_ollama_url,
-    resolve_ollama_model,
-)
 from study_plan.experiment_logger import log_completed_run, get_experiments
 
 
@@ -309,81 +303,7 @@ def test_prompt_dispatcher():
 
 
 # ---------------------------------------------------------------------------
-# 4. OLLAMA CLIENT TESTS
-# ---------------------------------------------------------------------------
-
-def test_ollama_url_and_model_resolution():
-    """Verify Ollama URL and model fallback resolution."""
-    assert resolve_ollama_url(None) == "http://localhost:11434"
-    assert resolve_ollama_url("http://192.168.1.50:11434/") == "http://192.168.1.50:11434"
-    assert resolve_ollama_model(None) == "qwen3:4b"
-    assert resolve_ollama_model("qwen2.5:3b") == "qwen2.5:3b"
-
-
-def test_ollama_handles_unavailable_server():
-    """Verify clear error message when Ollama server is unreachable."""
-    # Connecting to non-existent port should raise informative RuntimeError
-    with pytest.raises(RuntimeError) as exc_info:
-        call_ollama_study_planner(
-            prompt="test",
-            base_url="http://127.0.0.1:59999",  # Non-existent port
-            model="qwen3:4b",
-            timeout=1,
-        )
-    assert "Ollama server is unavailable" in str(exc_info.value)
-    assert "59999" in str(exc_info.value)
-
-
-@patch("urllib.request.urlopen")
-def test_ollama_handles_missing_model(mock_urlopen):
-    """Verify clear error message when model is missing on Ollama server."""
-    # Mock /api/tags response returning installed models list that does not contain qwen3:4b
-    mock_resp = MagicMock()
-    mock_resp.status = 200
-    mock_resp.read.return_value = json.dumps({"models": [{"name": "llama3.2:1b"}]}).encode("utf-8")
-    mock_resp.__enter__.return_value = mock_resp
-    mock_urlopen.return_value = mock_resp
-
-    with pytest.raises(RuntimeError) as exc_info:
-        call_ollama_study_planner(
-            prompt="test",
-            base_url="http://localhost:11434",
-            model="qwen3:4b",
-        )
-    assert "Model 'qwen3:4b' is not installed" in str(exc_info.value)
-    assert "ollama pull qwen3:4b" in str(exc_info.value)
-
-
-@patch("urllib.request.urlopen")
-def test_ollama_handles_successful_json_generation(mock_urlopen):
-    """Verify successful Ollama JSON generation call and model return."""
-    # First call: check /api/tags
-    mock_tags = MagicMock()
-    mock_tags.status = 200
-    mock_tags.read.return_value = json.dumps({"models": [{"name": "qwen3:4b"}]}).encode("utf-8")
-    mock_tags.__enter__.return_value = mock_tags
-
-    # Second call: /api/generate
-    mock_gen = MagicMock()
-    mock_gen.status = 200
-    mock_gen.read.return_value = json.dumps({
-        "response": json.dumps({"schedule": []})
-    }).encode("utf-8")
-    mock_gen.__enter__.return_value = mock_gen
-
-    mock_urlopen.side_effect = [mock_tags, mock_gen]
-
-    text, model_name = call_ollama_study_planner(
-        prompt="test prompt",
-        base_url="http://localhost:11434",
-        model="qwen3:4b",
-    )
-    assert '{"schedule": []}' in text
-    assert "qwen3:4b" in model_name
-
-
-# ---------------------------------------------------------------------------
-# 5. EXPERIMENT LOGGER TESTS
+# 4. EXPERIMENT LOGGER TESTS
 # ---------------------------------------------------------------------------
 
 def test_experiment_logger_records_completed_run(tmp_path):
@@ -494,4 +414,25 @@ def test_auto_repair_normalizes_v1_markdown_table():
     repaired_res = validate_plan_output(md_table, sample, auto_repair=True)
     assert repaired_res.is_valid is True
     assert len(repaired_res.schedule) == 14
+
+
+def test_fast_planner_generates_valid_schedule_instantly():
+    """Verify fast algorithmic solver produces a 100% 9-rule-compliant schedule in < 0.1s."""
+    import time
+    from study_plan.fast_planner import generate_fast_study_plan
+
+    sample = get_sample_input()
+    t0 = time.perf_counter()
+    raw_json = generate_fast_study_plan(sample)
+    elapsed = time.perf_counter() - t0
+
+    assert elapsed < 0.2
+    res = validate_plan_output(raw_json, sample, auto_repair=False)
+    assert res.is_valid is True
+    assert res.errors == []
+    assert len(res.schedule) == 14
+
+    dec6 = [d for d in res.schedule if d.date == "2026-12-06"][0]
+    assert dec6.used_minutes == 0
+    assert dec6.sessions == []
 

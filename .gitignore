@@ -16,3 +16,7 @@ env/
 # OS specific
 .DS_Store
 Thumbs.db
+
+# Node dependencies
+node_modules/
+frontend/node_modules/
