@@ -4,6 +4,9 @@ import AppLayout from "./layouts/AppLayout";
 import DashboardPage from "./pages/DashboardPage";
 import CreatePlanPage from "./pages/CreatePlanPage";
 import CalendarPage from "./pages/CalendarPage";
+import PlansPage from "./pages/PlansPage";
+import ProgressPage from "./pages/ProgressPage";
+import AboutPage from "./pages/AboutPage";
 import FocusModePage from "./pages/FocusModePage";
 
 function PageRouter() {
@@ -16,6 +19,12 @@ function PageRouter() {
       return <CreatePlanPage />;
     case "calendar":
       return <CalendarPage />;
+    case "plans":
+      return <PlansPage />;
+    case "progress":
+      return <ProgressPage />;
+    case "about":
+      return <AboutPage />;
     case "focus":
       return <FocusModePage />;
     default:

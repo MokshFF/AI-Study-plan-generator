@@ -5,7 +5,9 @@ import {
   LayoutDashboard,
   PlusCircle,
   Calendar,
-  Timer,
+  FolderKanban,
+  TrendingUp,
+  Info,
   Menu,
   X,
   Sun,
@@ -18,14 +20,19 @@ const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "create-plan", label: "Create Plan", icon: PlusCircle },
   { id: "calendar", label: "Timetable", icon: Calendar },
-  { id: "focus", label: "Focus Timer", icon: Timer },
+  { id: "plans", label: "My Study Plans", icon: FolderKanban },
+  { id: "progress", label: "Progress Tracker", icon: TrendingUp },
+  { id: "about", label: "About Project", icon: Info },
 ];
 
 const PAGE_TITLES = {
   dashboard: "Dashboard",
   "create-plan": "Create Study Plan",
   calendar: "Timetable",
-  focus: "Focus Timer",
+  plans: "My Study Plans",
+  progress: "Progress Tracker",
+  about: "About Project",
+  focus: "Focus Mode",
 };
 
 export default function AppLayout({ children }) {
@@ -51,7 +58,7 @@ export default function AppLayout({ children }) {
   };
 
   return (
-    <div className="min-h-[100dvh] flex bg-slate-50 dark:bg-[#0B0D13] text-slate-900 dark:text-slate-100 transition-colors overflow-x-hidden">
+    <div className="min-h-[100dvh] flex bg-[#F3F4F6] dark:bg-[#0B0D13] text-slate-900 dark:text-slate-100 transition-colors overflow-x-clip">
       {/* Mobile Drawer Backdrop */}
       {mobileOpen && (
         <div
@@ -179,7 +186,7 @@ export default function AppLayout({ children }) {
           </div>
         </header>
 
-        <main ref={mainRef} className="flex-1 w-full p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
+        <main ref={mainRef} className="flex-1 w-full p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
           <div key={currentPage} className="page-enter w-full">
             {children}
           </div>
