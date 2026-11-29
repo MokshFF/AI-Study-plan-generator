@@ -21,8 +21,8 @@ import studyFocus3D from "../assets/study-focus.jpg";
 const CORE_CARDS = [
   {
     icon: Zap,
-    title: "Instant Constraint Solver (< 0.1s)",
-    desc: "Deterministic Python scheduling builds conflict-free timetables in milliseconds without slow LLM waits.",
+    title: "Instant Constraint Solver",
+    desc: "Deterministic Python scheduling builds conflict-free timetables in under 0.1s without slow LLM waits.",
   },
   {
     icon: Target,
@@ -68,8 +68,8 @@ export default function OverviewPage() {
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        {/* Clean Theme Overlay for crisp readability */}
-        <div className="absolute inset-0 bg-white/85 dark:bg-[#0D1018]/88 backdrop-blur-[2px]" />
+        {/* Clean Theme Overlay for crisp readability while letting glass monoliths shine */}
+        <div className="absolute inset-0 bg-white/55 dark:bg-[#0D1018]/82" />
 
         <div className="relative z-10 px-6 py-12 sm:px-10 sm:py-16 text-center max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E88F5]/12 border border-[#1E88F5]/20 text-[#1E88F5] dark:text-[#60A5FA] text-xs font-semibold mb-5">
